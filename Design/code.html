@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BitFlow Manager | High-Speed Downloader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0B; color: #E5E2E3; margin: 0; padding: 0; }
+        .material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+        .technical-data { font-family: 'Consolas', 'Monaco', 'Courier New', monospace; }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0A0B; }
+        ::-webkit-scrollbar-thumb { background: #2E2E32; }
+        ::-webkit-scrollbar-thumb:hover { background: #5800FF; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#00e476",
+                        "secondary": "#f5fff2",
+                        "surface-tint": "#cabeff",
+                        "surface-container": "#201f20",
+                        "primary-container": "#5800ff",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#353436",
+                        "on-primary": "#32009a",
+                        "surface-dim": "#131314",
+                        "on-tertiary": "#303034",
+                        "inverse-primary": "#6128ff",
+                        "outline-variant": "#484457",
+                        "on-background": "#e5e2e3",
+                        "primary-fixed": "#e6deff",
+                        "surface": "#131314",
+                        "on-surface-variant": "#cac3da",
+                        "surface-container-high": "#2a2a2b",
+                        "on-secondary": "#003919",
+                        "on-primary-container": "#cfc4ff",
+                        "inverse-on-surface": "#313031",
+                        "primary": "#cabeff",
+                        "on-tertiary-container": "#cdcbd0",
+                        "surface-container-highest": "#353436",
+                        "on-tertiary-fixed": "#1b1b1f",
+                        "inverse-surface": "#e5e2e3",
+                        "on-error": "#690005",
+                        "background": "#131314",
+                        "surface-bright": "#3a393a",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#e4e1e7",
+                        "tertiary": "#c8c6cb",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#4800d6",
+                        "secondary-fixed": "#61ff97",
+                        "surface-container-low": "#1c1b1c",
+                        "tertiary-container": "#56565a",
+                        "on-primary-fixed": "#1c0062",
+                        "on-secondary-container": "#007238",
+                        "outline": "#938ea3",
+                        "on-secondary-fixed": "#00210c",
+                        "on-tertiary-fixed-variant": "#47464b",
+                        "secondary-container": "#36ff8b",
+                        "surface-container-lowest": "#0e0e0f",
+                        "on-surface": "#e5e2e3",
+                        "on-secondary-fixed-variant": "#005227",
+                        "primary-fixed-dim": "#cabeff",
+                        "tertiary-fixed-dim": "#c8c6cb"
+                    },
+                    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "0px" },
+                    fontFamily: { "body-md": ["Inter"], "headline-lg": ["Inter"], "technical-label": ["Inter"], "technical-data": ["Consolas"], "headline-sm": ["Inter"] },
+                    fontSize: { "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "technical-label": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}], "technical-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-sm": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-[#0A0A0B] dark:bg-[#0A0A0B] docked full-width top-0 border-b border-[#2E2E32] flat no shadows flex h-12 items-center px-4 w-full justify-between z-50">
+<div class="flex items-center gap-8">
+<span class="text-sm font-black text-white tracking-widest uppercase">BitFlow Manager</span>
+<nav class="flex items-center gap-4">
+<a class="font-['Inter'] text-xs tracking-tight uppercase font-bold transition-colors duration-75 ease-in-out text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white px-2 py-1" href="#">File</a>
+<a class="font-['Inter'] text-xs tracking-tight uppercase font-bold transition-colors duration-75 ease-in-out text-white border-b-2 border-[#5800FF] px-2 py-1" href="#">Downloads</a>
+<a class="font-['Inter'] text-xs tracking-tight uppercase font-bold transition-colors duration-75 ease-in-out text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white px-2 py-1" href="#">View</a>
+<a class="font-['Inter'] text-xs tracking-tight uppercase font-bold transition-colors duration-75 ease-in-out text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white px-2 py-1" href="#">Tools</a>
+<a class="font-['Inter'] text-xs tracking-tight uppercase font-bold transition-colors duration-75 ease-in-out text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white px-2 py-1" href="#">Help</a>
+</nav>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-75">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-75">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-75">
+<span class="material-symbols-outlined">pause</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-75">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<div class="w-px h-4 bg-[#2E2E32] mx-2"></div>
+<button class="w-8 h-8 flex items-center justify-center text-[#A1A1AA] hover:bg-[#1C1C1E] hover:text-white transition-colors duration-75">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-[#161618] dark:bg-[#161618] docked h-full w-64 border-r border-[#2E2E32] flat no shadows flex flex-col h-screen py-4 overflow-y-auto">
+<div class="px-6 mb-6">
+<h3 class="text-[#71717A] text-[10px] font-bold tracking-[0.2em] mb-1">LIBRARY</h3>
+<p class="text-[#A1A1AA] text-[11px] font-semibold">Local Storage</p>
+</div>
+<nav class="flex flex-col gap-px">
+<a class="flex items-center gap-3 px-6 py-2 bg-[#1C1C1E] text-white border-l-2 border-[#5800FF] font-['Inter'] text-[11px] font-semibold cursor-default" href="#">
+<span class="material-symbols-outlined text-[#5800FF]">list</span>
+<span>All Downloads</span>
+<span class="ml-auto text-[10px] bg-[#2E2E32] px-1.5 py-0.5">14</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-[#71717A] hover:bg-[#1C1C1E] hover:text-[#A1A1AA] font-['Inter'] text-[11px] font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined">downloading</span>
+<span>Downloading</span>
+<span class="ml-auto text-[10px] text-[#5800FF] font-bold">2</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-[#71717A] hover:bg-[#1C1C1E] hover:text-[#A1A1AA] font-['Inter'] text-[11px] font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Completed</span>
+<span class="ml-auto text-[10px] text-[#10B981] font-bold">8</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-[#71717A] hover:bg-[#1C1C1E] hover:text-[#A1A1AA] font-['Inter'] text-[11px] font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span>Queued</span>
+<span class="ml-auto text-[10px] text-amber-500 font-bold">3</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-[#71717A] hover:bg-[#1C1C1E] hover:text-[#A1A1AA] font-['Inter'] text-[11px] font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined">pause_circle</span>
+<span>Paused</span>
+<span class="ml-auto text-[10px] font-bold">1</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-4 border-t border-[#2E2E32]">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-10 h-10 bg-[#2E2E32] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#A1A1AA]">hard_drive</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-[#71717A]">DISK USAGE</div>
+<div class="w-32 h-1.5 bg-[#0A0A0B] mt-1 border border-[#2E2E32]">
+<div class="h-full bg-[#5800FF]" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 bg-[#0A0A0B] overflow-x-auto">
+<table class="w-full border-collapse text-left min-w-[1000px]">
+<thead>
+<tr class="bg-[#161618] border-b border-[#2E2E32]">
+<th class="p-2 border-r border-[#2E2E32] w-10">
+<input class="bg-transparent border-[#3A3A3E] text-[#5800FF] focus:ring-0" type="checkbox"/>
+</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label">FILENAME</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label w-24">SIZE</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label w-48">PROGRESS</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label w-28">SPEED</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label w-24">ETA</th>
+<th class="p-2 border-r border-[#2E2E32] text-on-surface-variant font-technical-label text-technical-label w-24">STATUS</th>
+<th class="p-2 text-on-surface-variant font-technical-label text-technical-label w-24">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#2E2E32]">
+<!-- Row 1: Active ISO -->
+<tr class="hover:bg-[#161618] transition-colors h-12">
+<td class="p-2 border-r border-[#2E2E32] relative">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-blue-500"></div>
+<input class="ml-1 bg-transparent border-[#3A3A3E] text-[#5800FF] focus:ring-0" type="checkbox"/>
+</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex flex-col">
+<span class="text-white font-bold text-[13px]">ubuntu-22.04.3-live-server-amd64.iso</span>
+<span class="text-[#71717A] text-[10px] font-mono truncate max-w-md">https://releases.ubuntu.com/22.04/ubuntu-22.04.3-live-server-amd64.iso</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px]">2.1 GB</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-2 bg-[#161618] border border-[#2E2E32]">
+<div class="h-full bg-[#5800FF]" style="width: 74%;"></div>
+</div>
+<span class="technical-data text-[12px] text-white">74%</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px] text-[#10B981]">42.5 MB/s</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-center text-[13px]">00:12:04</td>
+<td class="p-2 border-r border-[#2E2E32] text-center">
+<span class="px-1.5 py-0.5 bg-[#5800FF] text-white text-[9px] font-bold tracking-wider">ACTIVE</span>
+</td>
+<td class="p-2 text-center">
+<div class="flex justify-center gap-2">
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">pause</span>
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">folder_open</span>
+</div>
+</td>
+</tr>
+<!-- Row 2: Queued Video -->
+<tr class="hover:bg-[#161618] transition-colors h-12">
+<td class="p-2 border-r border-[#2E2E32] relative">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-purple-500"></div>
+<input class="ml-1 bg-transparent border-[#3A3A3E] text-[#5800FF] focus:ring-0" type="checkbox"/>
+</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex flex-col">
+<span class="text-white font-bold text-[13px]">production_asset_raw_4k_01.mp4</span>
+<span class="text-[#71717A] text-[10px] font-mono truncate max-w-md">cdn.media-assets.internal/archive/2023/raw/4k_01.mp4</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px]">14.8 GB</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-2 bg-[#161618] border border-[#2E2E32]">
+<div class="h-full bg-[#3A3A3E]" style="width: 0%;"></div>
+</div>
+<span class="technical-data text-[12px] text-[#71717A]">0%</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px] text-[#71717A]">WAITING</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-center text-[13px] text-[#71717A]">--:--:--</td>
+<td class="p-2 border-r border-[#2E2E32] text-center">
+<span class="px-1.5 py-0.5 bg-[#2E2E32] text-[#A1A1AA] text-[9px] font-bold tracking-wider">QUEUED</span>
+</td>
+<td class="p-2 text-center">
+<div class="flex justify-center gap-2">
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">play_arrow</span>
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">delete</span>
+</div>
+</td>
+</tr>
+<!-- Row 3: Failed Bundle -->
+<tr class="hover:bg-[#161618] transition-colors h-12">
+<td class="p-2 border-r border-[#2E2E32] relative">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-orange-500"></div>
+<input class="ml-1 bg-transparent border-[#3A3A3E] text-[#5800FF] focus:ring-0" type="checkbox"/>
+</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex flex-col">
+<span class="text-white font-bold text-[13px]">cli-tools-bundle-v2.tar.gz</span>
+<span class="text-[#71717A] text-[10px] font-mono truncate max-w-md">github.com/developer-tools/bundles/releases/v2.0.0.tar.gz</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px]">156 MB</td>
+<td class="p-2 border-r border-[#2E2E32]">
+<div class="flex items-center gap-3">
+<div class="flex-1 h-2 bg-[#161618] border border-[#2E2E32]">
+<div class="h-full bg-red-600" style="width: 12%;"></div>
+</div>
+<span class="technical-data text-[12px] text-red-400">12%</span>
+</div>
+</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-right text-[13px] text-red-500">STALLED</td>
+<td class="p-2 border-r border-[#2E2E32] technical-data text-center text-[13px] text-[#71717A]">--:--:--</td>
+<td class="p-2 border-r border-[#2E2E32] text-center">
+<span class="px-1.5 py-0.5 bg-red-900 text-red-200 text-[9px] font-bold tracking-wider">FAILED</span>
+</td>
+<td class="p-2 text-center">
+<div class="flex justify-center gap-2">
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">refresh</span>
+<span class="material-symbols-outlined text-[#71717A] cursor-pointer hover:text-white">settings</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-[#161618] dark:bg-[#161618] docked full-width bottom-0 border-t border-[#2E2E32] flat no shadows fixed bottom-0 w-full h-6 flex items-center justify-between px-3 z-50">
+<div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-tighter">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_5px_#10B981] animate-pulse"></div>
+<span class="text-[#10B981]">SYSTEM READY</span>
+</div>
+<div class="w-px h-3 bg-[#2E2E32]"></div>
+<div class="flex gap-4 text-[#71717A]">
+<span>DL: <span class="text-white">48.5 MB/s</span></span>
+<span>UL: <span class="text-white">2.1 MB/s</span></span>
+<span>DISK: <span class="text-white">842 GB FREE</span></span>
+</div>
+</div>
+<div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-tighter text-[#71717A]">
+<a class="hover:text-white transition-colors" href="#">Network Logs</a>
+<a class="hover:text-white transition-colors" href="#">Disk Utility</a>
+<div class="flex items-center gap-1 ml-2">
+<span class="material-symbols-outlined" style="font-size: 14px;">terminal</span>
+<span>v3.4.12-STABLE</span>
+</div>
+</div>
+</footer>
+</body></html>

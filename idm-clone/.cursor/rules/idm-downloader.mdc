@@ -1,0 +1,246 @@
+---
+description: IDM Download Manager — Tauri + Rust + React + TypeScript
+alwaysApply: true
+---
+
+# Project: IDM-Clone Download Manager
+
+## Tech Stack
+
+- Tauri v2 (Rust backend)
+- React 18 + TypeScript (frontend)
+- Tailwind CSS (styling only, no component libraries)
+- tokio + reqwest (Rust async HTTP)
+
+## Design System (strict)
+
+### Colors
+
+- Prefer the project palette for all UI surfaces, text, and states.
+- Avoid introducing new colors unless explicitly requested.
+
+### Shape Language
+
+- border-radius: 0px EVERYWHERE — no exceptions
+- No rounded-\*, no rounded, no pill shapes
+- No box-shadow, no drop-shadow
+- Depth via tonal layering only
+
+### Typography
+
+- UI labels: Segoe UI (fallback: system-ui)
+- Numbers, speeds, sizes, paths: Consolas (fallback: monospace)
+- All status badges: UPPERCASE, font-bold, text-[10px]
+- Table headers: UPPERCASE, font-semibold, text-[12px], tracking-wide
+
+### Spacing
+
+- Base unit: 4px
+- Table row height: h-10 (40px)
+- Toolbar height: h-[52px]
+- Sidebar width: w-48 (192px)
+- All borders: 1px solid var(--border)
+
+## LAYOUT STRUCTURE
+
+- Keep toolbar, sidebar, and table layout consistent with `Design/DESIGN.md`.
+- Prefer predictable spacing using 4px increments.
+
+## COMPONENT RULES
+
+### Title Bar
+
+- Must have: data-tauri-drag-region
+- Window controls: getCurrentWindow().minimize() / .toggleMaximize() / .close()
+- Close button hover: hover:bg-red-600
+- Others hover: hover:bg-[#2A2A3E]
+
+### Sidebar Nav Items
+
+- Inactive: text-slate-500 hover:bg-[#1A1A2E]/50 hover:text-slate-200
+- Active: bg-[#1A1A2E] border-l-4 border-[#6C63FF] text-white
+- Show count badge (number) next to: Downloading, Paused, Failed
+
+### Download Table
+
+- Sticky thead: bg-[#1A1A2E] border-b border-[#2A2A3E]
+- Row hover: hover:bg-[#1A1A2E]/50
+- Selected row: bg-[#1A1A2E]
+- Zebra striping: OFF (hover only)
+
+### Progress Bar
+
+- Track: bg-[#1A1A2E] h-1.5 w-full (NO border-radius)
+- Active fill: bg-[#6C63FF] with shimmer animation
+- Completed fill: bg-green-500
+- Paused fill: bg-slate-600
+- Failed fill: bg-red-500
+
+### Status Badges (no border-radius)
+
+- Active: bg-primary/20 text-[#c4c0ff] border border-primary/50
+- Paused: bg-orange-900/20 text-orange-400 border border-orange-400/50
+- Completed: bg-green-900/20 text-green-400 border border-green-400/50
+- Failed: bg-red-900/20 text-red-400 border border-red-400/50
+- Queued: bg-slate-800 text-slate-400 border border-slate-600
+
+### Toolbar Buttons
+
+- Layout: flex-col items-center gap-0.5
+- Idle: no background
+- Hover: hover:bg-[#1A1A2E]
+- Icon: 24px Material Symbol or Lucide
+- Label: text-[9px] uppercase font-bold tracking-tighter text-slate-400
+
+### Dialog / Modal
+
+- Backdrop: fixed inset-0 bg-black/70 z-50
+- Box: bg-[#1A1A2E] border border-[#2A2A3E] (NO border-radius)
+- Header: h-9 bg-[#141420] border-b border-[#2A2A3E]
+- Footer: h-10 bg-[#0F0F1A] border-t border-[#2A2A3E]
+- Primary button: bg-[#6C63FF] text-white uppercase font-bold
+
+### Inputs
+
+- bg-[#0F0F1A] border border-[#2A2A3E] (NO border-radius)
+- focus: border-[#6C63FF] outline-none ring-0
+- Font: Consolas for path/URL inputs, Segoe UI for others
+
+## RUST BACKEND RULES
+
+### File Structure
+
+- Keep download domain logic under `src-tauri/src/download/`.
+- Keep Tauri command handlers thin; delegate logic to engine/task modules.
+
+### Dependencies
+
+- Prefer these crates for download flow: `tokio`, `reqwest`, `serde`, `serde_json`, `uuid`, `tokio-util`, `futures-util`, `tauri-plugin-dialog`.
+- Do not force exact versions from this rule; follow project `Cargo.toml`.
+
+### DownloadTask Fields
+
+```rust
+pub struct DownloadTask {
+    pub id: String,
+    pub url: String,
+    pub filename: String,
+    pub save_path: String,
+    pub description: String,
+    pub total_size: u64,
+    pub downloaded: u64,
+    pub speed: f64,
+    pub status: DownloadStatus,
+    pub time_left: Option<u64>,
+    pub added_at: String,
+    pub error_message: Option<String>,
+}
+```
+
+- Keep field names stable unless a migration is intentionally planned.
+
+### Tauri Commands (preferred names)
+
+```rust
+add_download(url, save_path, description) → Result<String, String>
+pause_download(id) → Result<(), String>
+resume_download(id) → Result<(), String>
+delete_download(id) → Result<(), String>
+get_downloads() → Result<Vec<DownloadTask>, String>
+select_save_folder() → Result<Option<String>, String>
+```
+
+- Preserve command names for frontend compatibility unless both sides are updated together.
+
+### Download Engine Rules
+
+- HEAD request first → get Content-Length
+- Check partial file exists → use Range: bytes=X- header
+- Open file append mode for resume, create new otherwise
+- Speed: measure every 500ms
+- Emit event "download-progress" every 500ms via app_handle
+- On app restart: set any Active status → Paused
+
+### Error Handling
+
+- All Tauri commands return Result<T, String>
+- Map all errors with .map_err(|e| e.to_string())
+- Avoid unwrap() in production code; prefer `?` and explicit error handling.
+
+## FRONTEND RULES
+
+### State Management
+
+- No Redux, no Zustand — React useState + useReducer only
+- downloads state lives in App.tsx
+- Prefer props for state flow; use Context only when prop drilling becomes hard to maintain.
+
+### Tauri API Usage
+
+```typescript
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+```
+
+### useDownloads Hook (mandatory structure)
+
+```typescript
+const { downloads, totalSpeed, add, pause, resume, remove } = useDownloads();
+```
+
+- On mount: invoke get_downloads
+- listen('download-progress') → update state by id
+- Cleanup listener on unmount
+
+### Format Helpers (create in src/utils/format.ts)
+
+```typescript
+formatSize(bytes: number): string    // → "4.5 GB", "32.4 MB"
+formatSpeed(bps: number): string     // → "12.4 MB/s", "856 KB/s"
+formatTime(seconds: number): string  // → "02:14", "1:23:45"
+```
+
+### File Type Icons (lucide-react)
+
+## SCROLLBAR STYLE (global CSS)
+
+```css
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #35343e;
+}
+```
+
+## SHIMMER ANIMATION (global CSS)
+
+```css
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+```
+
+## WHAT TO NEVER DO
+
+- Never add border-radius to any element
+- Never use Chakra UI, MUI, Ant Design, shadcn
+- Never use alert() or confirm() — use custom dialog components
+- Never hardcode download logic in React — all logic in Rust
+- Never use localStorage — persistence is in Rust (downloads.json)
+- Never use arbitrary colors without design approval
+- Never add drop-shadow or box-shadow
+- Never leave unwrap() in production Rust code
